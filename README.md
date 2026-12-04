@@ -11,7 +11,7 @@ El proyecto aborda dos perspectivas complementarias: el análisis estadístico d
 - Identificar transacciones de gran tamaño y analizar sus características.
 - Transformar unidades de medida para facilitar la interpretación de los resultados.
 - Comprender la diferencia entre el tamaño de una transacción y su valor monetario.
-- Implementar consultas reproducibles mediante ventanas temporales dinámicas.
+- Implementar consultas reutilizables mediante ventanas temporales dinámicas.
 - Aplicar estrategias de optimización y control del procesamiento de datos en BigQuery.
 - Validar e interpretar los resultados obtenidos para generar conclusiones a partir de los datos.
 
@@ -38,13 +38,14 @@ El conjunto de datos contiene información histórica sobre transacciones, fecha
 |---|---|
 | `actividad_diaria.sql` | Análisis estadístico de la actividad diaria de Bitcoin. |
 | `transacciones_grandes.sql` | Identificación y análisis de las transacciones de mayor tamaño. |
-| `README.md` | Documentación técnica, metodología y resultados del proyecto. |
+| `README.md` | Documentación técnica, metodología, resultados y conclusiones del proyecto. |
+| `CLAUDE.md` | Contexto técnico, convenciones SQL y buenas prácticas de desarrollo. |
 
 ## 📈 Análisis 1: Actividad diaria de Bitcoin
 
 **Archivo:** `actividad_diaria.sql`
 
-Esta consulta analiza la actividad de la red durante los últimos 30 días mediante una ventana temporal dinámica, calculando indicadores diarios que permiten estudiar el comportamiento y la distribución del tamaño de las transacciones.
+Esta consulta analiza la actividad de la red durante los últimos 30 días mediante una ventana temporal dinámica, calculando indicadores diarios que permiten estudiar el comportamiento y las características del tamaño de las transacciones.
 
 ### Indicadores calculados
 
@@ -202,9 +203,3 @@ Además, demuestra la importancia de definir el objetivo de cada consulta antes 
 ---
 
 Proyecto práctico de portafolio orientado al análisis de datos con SQL, Google BigQuery y Google Cloud.
-
-Ambas consultas fueron ejecutadas y validadas utilizando datos públicos reales de Bitcoin.
-
----
-
-Proyecto práctico de formación en análisis de datos con SQL y Google Cloud.
