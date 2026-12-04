@@ -1,7 +1,10 @@
 SELECT
-  DATE(block_timestamp)      AS fecha,
-  COUNT(*)                   AS num_transacciones,
-  SUM(size)                  AS total_bytes
+  DATE(block_timestamp) AS fecha,
+  COUNT(*) AS num_transacciones,
+  SUM(size) AS total_bytes,
+  ROUND(AVG(size), 2) AS promedio_bytes,
+  MIN(size) AS minimo_bytes,
+  MAX(size) AS maximo_bytes
 FROM
   `bigquery-public-data.crypto_bitcoin.transactions`
 WHERE
@@ -10,5 +13,4 @@ WHERE
 GROUP BY
   DATE(block_timestamp)
 ORDER BY
-  fecha DESC
--- No LIMIT needed: la ventana de 30 días retorna ~30 filas
+  fecha ASC;
