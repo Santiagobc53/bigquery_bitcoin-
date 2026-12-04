@@ -1,51 +1,72 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+## Descripción general del proyecto
 
-## Project Overview
+Proyecto de análisis de datos de la red Bitcoin mediante GoogleSQL y Google BigQuery, utilizando el conjunto de datos público:
 
-A collection of BigQuery SQL queries analyzing Bitcoin transaction data from the Google public dataset `bigquery-public-data.crypto_bitcoin.transactions`. The project is written in Spanish (aliases, comments, commit messages).
+`bigquery-public-data.crypto_bitcoin.transactions`
 
-## Running Queries
+El proyecto está orientado al desarrollo de competencias en análisis de datos, transformación de variables, interpretación de resultados y optimización de consultas.
 
-Queries are run directly in the [BigQuery console](https://console.cloud.google.com/bigquery) or via the `bq` CLI:
+## Estructura del proyecto
 
-```bash
-bq query --use_legacy_sql=false < actividad_diaria.sql
-bq query --use_legacy_sql=false < transacciones_grandes.sql
-```
+- `actividad_diaria.sql`: análisis estadístico de la actividad diaria durante los últimos 30 días.
+- `transacciones_grandes.sql`: análisis histórico de las transacciones de mayor tamaño.
+- `README.md`: documentación técnica, objetivos, metodología, resultados y conclusiones.
+- `CLAUDE.md`: contexto del proyecto y convenciones de desarrollo.
 
-Before running, check the estimated bytes scanned using the BigQuery console's dry-run or:
+## Ejecución de consultas
 
-```bash
-bq query --use_legacy_sql=false --dry_run < actividad_diaria.sql
-```
+Las consultas se ejecutan directamente desde la [consola de Google BigQuery](https://console.cloud.google.com/bigquery).
 
-## SQL Conventions
+También pueden ejecutarse mediante la interfaz de línea de comandos de BigQuery (`bq`).
 
-- **Language**: Standard SQL (not Legacy SQL)
-- **Naming**: Spanish aliases (`fecha`, `num_transacciones`, `total_bytes`)
-- **Formatting**: 2-space indent; columns left-aligned; inline comments after `--`
-- **Reserved words**: Backtick-escape BigQuery reserved words used as column names (e.g., `` `hash` ``)
-- **Size constants**: Use binary units — `1048576` for 1 MiB, not `1000000` or `1000 * 1000`
-- **Positional references**: Avoid `GROUP BY 1` / `ORDER BY 1`; use explicit column names or expressions
-- **NULL guards**: Always add `column IS NOT NULL` before range filters on nullable timestamp columns
+Antes de ejecutar una consulta, verificar la estimación de datos procesados.
 
-## Cost Optimization (BigQuery-specific)
+## Convenciones SQL
 
-- Filter on `block_timestamp` in every query to enable **partition pruning** — this is the primary cost control lever for this dataset
-- Prefer time-window filters (`INTERVAL 30 DAY`) over `LIMIT`-only approaches for large tables
-- Use `--dry_run` to verify byte estimates before executing
+- Utilizar GoogleSQL, evitando SQL heredado.
+- Mantener una sangría de dos espacios.
+- Utilizar nombres de columnas y alias descriptivos.
+- Conservar los nombres originales de las variables cuando corresponda.
+- Utilizar referencias explícitas en GROUP BY y ORDER BY.
+- Finalizar las consultas con punto y coma.
+- Mantener los filtros de valores nulos cuando sean pertinentes.
+- Redondear a dos decimales el tamaño promedio en bytes y el tamaño expresado en MB.
+- Conservar las columnas originales al incorporar nuevas variables calculadas.
 
-## Dataset Schema (key columns)
+## Unidades de medida
 
-Table: `bigquery-public-data.crypto_bitcoin.transactions`
+- 1 MB = 1.000.000 bytes.
+- 1 MiB = 1.048.576 bytes.
+- 1 BTC = 100.000.000 satoshis.
 
-| Column | Type | Notes |
+El análisis de transacciones grandes utiliza MiB como criterio de filtrado y MB como unidad de presentación.
+
+## Optimización en BigQuery
+
+- Seleccionar únicamente las columnas necesarias.
+- Utilizar filtros temporales cuando sean coherentes con el objetivo del análisis.
+- Favorecer la eliminación de particiones mediante filtros sobre block_timestamp.
+- Verificar los bytes estimados antes de ejecutar las consultas.
+- Considerar que LIMIT no garantiza una reducción de los datos procesados.
+- Mantener el histórico completo en transacciones_grandes.sql, de acuerdo con su objetivo analítico.
+
+## Esquema del conjunto de datos
+
+| Columna | Tipo | Descripción |
 |---|---|---|
-| `block_timestamp` | TIMESTAMP | Partition key — always filter on this |
-| `` `hash` `` | STRING | Reserved word; must be backtick-escaped |
-| `size` | INT64 | Transaction size in bytes |
-| `input_count` | INT64 | Number of inputs |
-| `output_count` | INT64 | Number of outputs |
-| `output_value` | INT64 | Total output value in satoshis (1 BTC = 100,000,000 sat) |
+| block_timestamp | TIMESTAMP | Fecha y hora del bloque. |
+| hash | STRING | Identificador de la transacción. |
+| size | INT64 | Tamaño de la transacción en bytes. |
+| input_count | INT64 | Número de entradas. |
+| output_count | INT64 | Número de salidas. |
+| output_value | NUMERIC | Valor total de las salidas en satoshis. |
+
+## Buenas prácticas de desarrollo
+
+- Validar las consultas en BigQuery antes de publicarlas.
+- Mantener la documentación sincronizada con el código SQL.
+- Verificar los tipos de datos y las unidades antes de realizar transformaciones.
+- Priorizar la claridad, reproducibilidad e interpretación de los resultados.
+- Evitar modificaciones innecesarias que alteren el propósito de los análisis existentes.
